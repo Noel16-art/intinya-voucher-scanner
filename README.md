@@ -1,0 +1,1 @@
+# intinya-voucher-scanner
