@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intinya Group Scanner</title>
+</head>
+
+<body>
+
+<h2>Intinya Group Scanner</h2>
+
+<p>Scanner sedang dipersiapkan.</p>
+
+<button onclick="testCamera()">
+  📷 TEST KAMERA
+</button>
+
+<video
+  id="video"
+  autoplay
+  playsinline
+  muted
+  style="
+    width:100%;
+    max-width:500px;
+    margin-top:20px;
+    background:#000;
+  "
+></video>
+
+<script>
+
+async function testCamera() {
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: {
+            ideal: "environment"
+          }
+        },
+        audio: false
+      });
+
+    const video =
+      document.getElementById("video");
+
+    video.srcObject = stream;
+
+    await video.play();
+
+  } catch(error) {
+
+    alert(
+      error.name +
+      "\n\n" +
+      error.message
+    );
+
+    console.error(error);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
