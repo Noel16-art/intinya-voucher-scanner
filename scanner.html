@@ -59,10 +59,6 @@
       font-size: 13px;
     }
 
-    /* =========================
-       CAMERA
-    ========================= */
-
     .camera-wrapper {
       position: relative;
       width: 100%;
@@ -165,10 +161,6 @@
       margin-top: 8px;
     }
 
-    /* =========================
-       MANUAL
-    ========================= */
-
     .divider {
       display: flex;
       align-items: center;
@@ -199,11 +191,6 @@
       border-radius: 10px;
       font-size: 17px;
       text-transform: uppercase;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #222;
     }
 
     .manual-button {
@@ -218,10 +205,6 @@
       padding: 15px;
       color: #777;
     }
-
-    /* =========================
-       RESULT
-    ========================= */
 
     .result {
       display: none;
@@ -254,11 +237,6 @@
       font-size: 22px;
       font-weight: bold;
       margin: 8px 0 12px;
-    }
-
-    .result-message {
-      font-size: 14px;
-      line-height: 1.5;
     }
 
     .participant {
@@ -299,25 +277,6 @@
       color: #999;
       font-size: 11px;
     }
-
-    .api-status {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .api-ok {
-      background: #e4f7e8;
-      color: #176b2c;
-    }
-
-    .api-error {
-      background: #ffe5e5;
-      color: #8b0000;
-    }
   </style>
 </head>
 
@@ -340,9 +299,7 @@
     </div>
 
 
-    <!-- =========================
-         CAMERA
-    ========================== -->
+    <!-- CAMERA -->
 
     <div class="camera-wrapper">
 
@@ -389,7 +346,6 @@
     <button
       id="startButton"
       class="camera-button"
-      type="button"
       onclick="startCamera()"
     >
       📷 AKTIFKAN KAMERA
@@ -399,7 +355,6 @@
     <button
       id="stopButton"
       class="stop-button"
-      type="button"
       onclick="stopCamera()"
     >
       ⏹ MATIKAN KAMERA
@@ -412,19 +367,7 @@
     ></div>
 
 
-    <!-- =========================
-         API STATUS
-    ========================== -->
-
-    <div
-      id="apiStatus"
-      class="api-status"
-    ></div>
-
-
-    <!-- =========================
-         MANUAL
-    ========================== -->
+    <!-- MANUAL -->
 
     <div class="divider">
       atau masukkan kode manual
@@ -442,13 +385,11 @@
       placeholder="Contoh: FOOD-BJ6K7J"
       autocomplete="off"
       autocapitalize="characters"
-      spellcheck="false"
     >
 
 
     <button
       class="manual-button"
-      type="button"
       onclick="validateManual()"
     >
       VALIDASI VOUCHER
@@ -463,9 +404,7 @@
     </div>
 
 
-    <!-- =========================
-         RESULT
-    ========================== -->
+    <!-- RESULT -->
 
     <div
       id="result"
@@ -484,10 +423,7 @@
       ></div>
 
 
-      <div
-        id="resultMessage"
-        class="result-message"
-      ></div>
+      <div id="resultMessage"></div>
 
 
       <div
@@ -504,7 +440,7 @@
           <div
             id="resultName"
             class="value"
-          >-</div>
+          ></div>
 
         </div>
 
@@ -518,7 +454,7 @@
           <div
             id="resultDepartment"
             class="value"
-          >-</div>
+          ></div>
 
         </div>
 
@@ -532,7 +468,7 @@
           <div
             id="resultVoucher"
             class="value"
-          >-</div>
+          ></div>
 
         </div>
 
@@ -546,7 +482,7 @@
           <div
             id="resultTime"
             class="value"
-          >-</div>
+          ></div>
 
         </div>
 
@@ -555,7 +491,6 @@
 
       <button
         class="restart"
-        type="button"
         onclick="restartScanner()"
       >
         📷 SCAN VOUCHER BERIKUTNYA
@@ -576,37 +511,11 @@
 <script>
 
 /* =====================================================
-   KONFIGURASI
+   KONFIGURASI API
 ===================================================== */
 
-/*
- * URL WEB APP GOOGLE APPS SCRIPT ANDA.
- *
- * Jangan tambahkan:
- *
- * ?page=scanner
- *
- * Jangan tambahkan:
- *
- * ?api=validate
- *
- * Karena kode di bawah akan menambahkannya sendiri.
- */
-
 const API_URL =
-  'https://script.google.com/macros/s/AKfycbzndOqz5OJ82Tu5_qo5dOksXqZ0XE_YC0K4pcONNsD27EBvKh6H9PhnJZz6U9BOKg6u/exec';
-
-
-/*
- * Prefix voucher.
- *
- * Sesuai Code.gs Anda:
- *
- * FOOD-BJ6K7J
- */
-
-const VOUCHER_PREFIX =
-  'FOOD';
+  "https://script.google.com/macros/s/AKfycbzndOqz5OJ82Tu5_qo5dOksXqZ0XE_YC0K4pcONNsD27EBvKh6H9PhnJZz6U9BOKg6u/exec";
 
 
 /* =====================================================
@@ -614,17 +523,11 @@ const VOUCHER_PREFIX =
 ===================================================== */
 
 let video = null;
-
 let canvas = null;
-
 let ctx = null;
-
 let stream = null;
-
 let scanning = false;
-
 let processing = false;
-
 let animationFrame = null;
 
 
@@ -632,54 +535,20 @@ let animationFrame = null;
    INITIALIZE
 ===================================================== */
 
-window.addEventListener(
-  'load',
-  function() {
+window.addEventListener("load", function() {
 
-    video =
-      document.getElementById(
-        'video'
-      );
+  video =
+    document.getElementById("video");
 
-    canvas =
-      document.getElementById(
-        'canvas'
-      );
+  canvas =
+    document.getElementById("canvas");
 
-    ctx =
-      canvas.getContext(
-        '2d',
-        {
-          willReadFrequently: true
-        }
-      );
+  ctx =
+    canvas.getContext("2d", {
+      willReadFrequently: true
+    });
 
-    /*
-     * Enter pada input manual
-     * langsung melakukan validasi.
-     */
-
-    document
-      .getElementById(
-        'manualVoucher'
-      )
-      .addEventListener(
-        'keydown',
-        function(event) {
-
-          if (
-            event.key === 'Enter'
-          ) {
-
-            validateManual();
-
-          }
-
-        }
-      );
-
-  }
-);
+});
 
 
 /* =====================================================
@@ -692,27 +561,15 @@ async function startCamera() {
     return;
   }
 
-
   const button =
-    document.getElementById(
-      'startButton'
-    );
-
+    document.getElementById("startButton");
 
   button.disabled = true;
 
-
   hideCameraError();
 
+  setStatus("Meminta akses kamera...");
 
-  setStatus(
-    'Meminta akses kamera...'
-  );
-
-
-  /*
-   * Cek dukungan kamera.
-   */
 
   if (
     !navigator.mediaDevices ||
@@ -720,45 +577,17 @@ async function startCamera() {
   ) {
 
     showCameraError(
-      '<b>Browser tidak mendukung kamera.</b><br><br>' +
-      'Gunakan Chrome, Safari, atau browser modern ' +
-      'dengan HTTPS.'
+      "<b>Browser tidak mendukung kamera.</b><br><br>" +
+      "Gunakan Chrome, Safari, atau browser modern."
     );
 
     button.disabled = false;
 
     return;
-
-  }
-
-
-  /*
-   * Kamera harus dibuka dari HTTPS.
-   */
-
-  if (
-    location.protocol !== 'https:' &&
-    location.hostname !== 'localhost' &&
-    location.hostname !== '127.0.0.1'
-  ) {
-
-    showCameraError(
-      '<b>Halaman scanner harus menggunakan HTTPS.</b><br><br>' +
-      'Pastikan GitHub Pages dibuka dengan alamat https://.'
-    );
-
-    button.disabled = false;
-
-    return;
-
   }
 
 
   try {
-
-    /*
-     * Kamera belakang diprioritaskan.
-     */
 
     stream =
       await navigator.mediaDevices.getUserMedia({
@@ -766,7 +595,7 @@ async function startCamera() {
         video: {
 
           facingMode: {
-            ideal: 'environment'
+            ideal: "environment"
           },
 
           width: {
@@ -784,22 +613,16 @@ async function startCamera() {
       });
 
 
-    video.srcObject =
-      stream;
-
-
-    /*
-     * Kompatibilitas iPhone / Safari.
-     */
+    video.srcObject = stream;
 
     video.setAttribute(
-      'playsinline',
-      ''
+      "playsinline",
+      ""
     );
 
     video.setAttribute(
-      'webkit-playsinline',
-      ''
+      "webkit-playsinline",
+      ""
     );
 
     video.muted = true;
@@ -814,35 +637,30 @@ async function startCamera() {
 
 
     document.getElementById(
-      'cameraOff'
-    ).style.display =
-      'none';
+      "cameraOff"
+    ).style.display = "none";
 
 
     document.getElementById(
-      'scanFrame'
-    ).style.display =
-      'block';
+      "scanFrame"
+    ).style.display = "block";
 
 
     document.getElementById(
-      'scanLine'
-    ).style.display =
-      'block';
+      "scanLine"
+    ).style.display = "block";
 
 
-    button.style.display =
-      'none';
+    button.style.display = "none";
 
 
     document.getElementById(
-      'stopButton'
-    ).style.display =
-      'block';
+      "stopButton"
+    ).style.display = "block";
 
 
     setStatus(
-      '📷 Kamera aktif. Arahkan QR voucher ke kotak.'
+      "📷 Kamera aktif. Arahkan QR voucher ke kotak."
     );
 
 
@@ -852,26 +670,20 @@ async function startCamera() {
   } catch (error) {
 
     console.error(
-      'Camera error:',
+      "Camera error:",
       error
     );
 
+    button.disabled = false;
 
     scanning = false;
 
-
-    button.disabled = false;
-
-
     showCameraError(
-      getCameraErrorMessage(
-        error
-      )
+      getCameraErrorMessage(error)
     );
 
-
     setStatus(
-      '❌ Kamera tidak dapat digunakan.'
+      "❌ Kamera tidak dapat digunakan."
     );
 
   }
@@ -880,7 +692,7 @@ async function startCamera() {
 
 
 /* =====================================================
-   SCAN QR CODE
+   QR SCANNER
 ===================================================== */
 
 function scanQRCode() {
@@ -888,7 +700,6 @@ function scanQRCode() {
   if (!scanning) {
     return;
   }
-
 
   if (processing) {
     return;
@@ -932,8 +743,7 @@ function scanQRCode() {
         imageData.width,
         imageData.height,
         {
-          inversionAttempts:
-            'attemptBoth'
+          inversionAttempts: "attemptBoth"
         }
       );
 
@@ -945,17 +755,13 @@ function scanQRCode() {
 
       processing = true;
 
-
       stopCamera();
-
 
       processQRCode(
         code.data
       );
 
-
       return;
-
     }
 
   }
@@ -973,158 +779,71 @@ function scanQRCode() {
    PROCESS QR
 ===================================================== */
 
-function processQRCode(
-  qrText
-) {
+function processQRCode(qrText) {
 
-  const voucherCode =
-    extractVoucherCode(
-      qrText
+  let voucherCode =
+    String(qrText)
+      .trim()
+      .toUpperCase();
+
+
+  /*
+   * Mendukung:
+   *
+   * FOOD-BJ6K7J
+   *
+   * REG-00001|FOOD-BJ6K7J
+   */
+
+  if (
+    voucherCode.includes("|")
+  ) {
+
+    const parts =
+      voucherCode.split("|");
+
+    voucherCode =
+      parts[
+        parts.length - 1
+      ];
+
+  }
+
+
+  /*
+   * Jika QR berisi URL,
+   * cari FOOD-XXXXXX.
+   */
+
+  const match =
+    voucherCode.match(
+      /FOOD-[A-Z0-9]{4,20}/
     );
+
+
+  if (match) {
+
+    voucherCode =
+      match[0];
+
+  }
 
 
   if (!voucherCode) {
 
     processing = false;
 
-
     showError(
-      'QR terbaca, tetapi kode voucher tidak ditemukan.'
+      "QR terbaca tetapi kode voucher kosong."
     );
 
-
     return;
-
   }
-
-
-  setStatus(
-    '🔎 QR terbaca: ' +
-    voucherCode +
-    '<br>Memeriksa voucher...'
-  );
 
 
   validateVoucher(
     voucherCode
   );
-
-}
-
-
-/* =====================================================
-   EXTRACT VOUCHER
-===================================================== */
-
-function extractVoucherCode(
-  input
-) {
-
-  let text =
-    String(
-      input || ''
-    )
-      .trim()
-      .toUpperCase();
-
-
-  if (!text) {
-    return '';
-  }
-
-
-  /*
-   * Jika QR berisi:
-   *
-   * REG-00001|FOOD-BJ6K7J
-   */
-
-  if (
-    text.includes('|')
-  ) {
-
-    const parts =
-      text.split('|');
-
-
-    for (
-      let i = parts.length - 1;
-      i >= 0;
-      i--
-    ) {
-
-      const found =
-        extractVoucherCode(
-          parts[i]
-        );
-
-
-      if (found) {
-        return found;
-      }
-
-    }
-
-  }
-
-
-  /*
-   * Cari pola:
-   *
-   * FOOD-XXXXXX
-   */
-
-  const escapedPrefix =
-    VOUCHER_PREFIX.replace(
-      /[.*+?^${}()|[\]\\]/g,
-      '\\$&'
-    );
-
-
-  const pattern =
-    new RegExp(
-      '\\b' +
-      escapedPrefix +
-      '-[A-Z0-9]{4,20}\\b'
-    );
-
-
-  const match =
-    text.match(
-      pattern
-    );
-
-
-  if (match) {
-
-    return match[0];
-
-  }
-
-
-  /*
-   * Jika input memang kode voucher
-   * persis.
-   */
-
-  const exactPattern =
-    new RegExp(
-      '^' +
-      escapedPrefix +
-      '-[A-Z0-9]{4,20}$'
-    );
-
-
-  if (
-    exactPattern.test(text)
-  ) {
-
-    return text;
-
-  }
-
-
-  return '';
 
 }
 
@@ -1153,13 +872,11 @@ function stopCamera() {
 
     stream
       .getTracks()
-      .forEach(
-        function(track) {
+      .forEach(function(track) {
 
-          track.stop();
+        track.stop();
 
-        }
-      );
+      });
 
     stream = null;
 
@@ -1168,47 +885,39 @@ function stopCamera() {
 
   if (video) {
 
-    video.pause();
-
     video.srcObject = null;
 
   }
 
 
   document.getElementById(
-    'stopButton'
-  ).style.display =
-    'none';
+    "stopButton"
+  ).style.display = "none";
 
 
   document.getElementById(
-    'startButton'
-  ).style.display =
-    'block';
+    "startButton"
+  ).style.display = "block";
 
 
   document.getElementById(
-    'startButton'
-  ).disabled =
-    false;
+    "startButton"
+  ).disabled = false;
 
 
   document.getElementById(
-    'scanFrame'
-  ).style.display =
-    'none';
+    "scanFrame"
+  ).style.display = "none";
 
 
   document.getElementById(
-    'scanLine'
-  ).style.display =
-    'none';
+    "scanLine"
+  ).style.display = "none";
 
 
   document.getElementById(
-    'cameraOff'
-  ).style.display =
-    'flex';
+    "cameraOff"
+  ).style.display = "flex";
 
 }
 
@@ -1221,21 +930,20 @@ function validateManual() {
 
   const input =
     document.getElementById(
-      'manualVoucher'
+      "manualVoucher"
     );
 
 
   const code =
-    extractVoucherCode(
-      input.value
-    );
+    input.value
+      .trim()
+      .toUpperCase();
 
 
   if (!code) {
 
-    showError(
-      'Masukkan kode voucher yang valid.<br><br>' +
-      'Contoh: FOOD-BJ6K7J'
+    alert(
+      "Masukkan kode voucher terlebih dahulu."
     );
 
     return;
@@ -1250,115 +958,191 @@ function validateManual() {
 
   processing = true;
 
-
   stopCamera();
 
-
-  validateVoucher(
-    code
-  );
+  validateVoucher(code);
 
 }
 
 
 /* =====================================================
-   VALIDATE VOUCHER
+   VALIDATE VOUCHER VIA JSONP
 ===================================================== */
 
-async function validateVoucher(
-  voucherCode
-) {
+function validateVoucher(voucherCode) {
 
-  showLoading(
-    true
-  );
+  showLoading(true);
+
+  hideResult();
 
 
-  setStatus(
-    '⏳ Memeriksa voucher ' +
-    voucherCode +
-    '...'
-  );
+  /*
+   * Bersihkan kode.
+   */
+
+  voucherCode =
+    String(voucherCode)
+      .trim()
+      .toUpperCase();
 
 
-  try {
+  /*
+   * JSONP callback unik.
+   */
 
-    /*
-     * Endpoint Code.gs:
-     *
-     * ?api=validate&voucher=FOOD-BJ6K7J
-     */
+  const callbackName =
+    "voucherCallback_" +
+    Date.now() +
+    "_" +
+    Math.floor(
+      Math.random() * 100000
+    );
 
-    const url =
-      API_URL +
-      '?api=validate&voucher=' +
-      encodeURIComponent(
-        voucherCode
+
+  let finished = false;
+
+
+  const script =
+    document.createElement("script");
+
+
+  /*
+   * URL API.
+   */
+
+  const url =
+    API_URL +
+    "?api=validate" +
+    "&voucher=" +
+    encodeURIComponent(
+      voucherCode
+    ) +
+    "&callback=" +
+    encodeURIComponent(
+      callbackName
+    );
+
+
+  /*
+   * Callback global.
+   */
+
+  window[callbackName] =
+    function(result) {
+
+      if (finished) {
+        return;
+      }
+
+      finished = true;
+
+
+      cleanup();
+
+
+      processing = false;
+
+      showLoading(false);
+
+      showResult(result);
+
+    };
+
+
+  /*
+   * Error loading script.
+   */
+
+  script.onerror =
+    function() {
+
+      if (finished) {
+        return;
+      }
+
+      finished = true;
+
+
+      cleanup();
+
+
+      processing = false;
+
+      showLoading(false);
+
+
+      showError(
+        "Tidak dapat menghubungi server validasi.<br><br>" +
+        "Periksa koneksi internet dan pastikan API Apps Script aktif."
       );
 
+    };
 
-    const response =
-      await fetch(
-        url,
-        {
-          method: 'GET',
-          cache: 'no-store'
+
+  /*
+   * Timeout.
+   */
+
+  const timeout =
+    setTimeout(
+      function() {
+
+        if (finished) {
+          return;
         }
+
+        finished = true;
+
+
+        cleanup();
+
+
+        processing = false;
+
+        showLoading(false);
+
+
+        showError(
+          "Server validasi tidak memberikan respons.<br><br>" +
+          "Silakan coba lagi."
+        );
+
+      },
+      15000
+    );
+
+
+  function cleanup() {
+
+    clearTimeout(timeout);
+
+    if (script.parentNode) {
+      script.parentNode.removeChild(
+        script
       );
+    }
 
+    try {
 
-    if (!response.ok) {
+      delete window[callbackName];
 
-      throw new Error(
-        'Server mengembalikan HTTP ' +
-        response.status
-      );
+    } catch (e) {
+
+      window[callbackName] =
+        undefined;
 
     }
 
-
-    const result =
-      await response.json();
-
-
-    showLoading(
-      false
-    );
-
-
-    processing = false;
-
-
-    showResult(
-      result
-    );
-
-
-  } catch (error) {
-
-    console.error(
-      'Validation error:',
-      error
-    );
-
-
-    showLoading(
-      false
-    );
-
-
-    processing = false;
-
-
-    showError(
-      'Tidak dapat menghubungi server validasi.<br><br>' +
-      escapeHtml(
-        error.message ||
-        'Unknown error'
-      )
-    );
-
   }
+
+
+  script.src = url;
+
+  script.async = true;
+
+  document
+    .head
+    .appendChild(script);
 
 }
 
@@ -1367,193 +1151,129 @@ async function validateVoucher(
    SHOW RESULT
 ===================================================== */
 
-function showResult(
-  result
-) {
+function showResult(result) {
 
   const box =
     document.getElementById(
-      'result'
+      "result"
     );
 
 
-  box.style.display =
-    'block';
+  box.style.display = "block";
 
-
-  box.className =
-    'result';
+  box.className = "result";
 
 
   document.getElementById(
-    'participant'
-  ).style.display =
-    'block';
+    "participant"
+  ).style.display = "block";
 
-
-  /*
-   * VALID
-   */
 
   if (
     result &&
-    result.status === 'VALID'
+    result.status === "VALID"
   ) {
 
-    box.classList.add(
-      'valid'
-    );
+    box.classList.add("valid");
 
 
     document.getElementById(
-      'resultIcon'
-    ).innerText =
-      '✅';
+      "resultIcon"
+    ).innerText = "✅";
 
 
     document.getElementById(
-      'resultTitle'
+      "resultTitle"
     ).innerText =
-      'VOUCHER VALID';
+      "VOUCHER VALID";
 
 
     document.getElementById(
-      'resultMessage'
+      "resultMessage"
     ).innerText =
-      'Voucher berhasil digunakan.';
-
-
-    /*
-     * Berikan feedback singkat.
-     */
-
-    if (
-      navigator.vibrate
-    ) {
-
-      navigator.vibrate(
-        [100, 50, 100]
-      );
-
-    }
+      "Voucher berhasil digunakan.";
 
   }
-
-
-  /*
-   * USED
-   */
 
   else if (
     result &&
-    result.status === 'USED'
+    result.status === "USED"
   ) {
 
-    box.classList.add(
-      'used'
-    );
+    box.classList.add("used");
 
 
     document.getElementById(
-      'resultIcon'
-    ).innerText =
-      '⚠️';
+      "resultIcon"
+    ).innerText = "⚠️";
 
 
     document.getElementById(
-      'resultTitle'
+      "resultTitle"
     ).innerText =
-      'SUDAH DIGUNAKAN';
+      "SUDAH DIGUNAKAN";
 
 
     document.getElementById(
-      'resultMessage'
+      "resultMessage"
     ).innerText =
-      'Voucher ini sudah pernah digunakan.';
-
-
-    if (
-      navigator.vibrate
-    ) {
-
-      navigator.vibrate(
-        [300]
-      );
-
-    }
+      "Voucher ini sudah pernah digunakan.";
 
   }
 
-
-  /*
-   * INVALID
-   */
-
   else {
 
-    box.classList.add(
-      'invalid'
-    );
+    box.classList.add("invalid");
 
 
     document.getElementById(
-      'resultIcon'
+      "resultIcon"
+    ).innerText = "❌";
+
+
+    document.getElementById(
+      "resultTitle"
     ).innerText =
-      '❌';
+      "VOUCHER TIDAK VALID";
 
 
     document.getElementById(
-      'resultTitle'
-    ).innerText =
-      'VOUCHER TIDAK VALID';
-
-
-    document.getElementById(
-      'resultMessage'
+      "resultMessage"
     ).innerText =
       result &&
       result.message
         ? result.message
-        : 'Kode voucher tidak ditemukan.';
-
-
-    document.getElementById(
-      'participant'
-    ).style.display =
-      'block';
+        : "Kode voucher tidak ditemukan.";
 
   }
 
 
   document.getElementById(
-    'resultName'
+    "resultName"
   ).innerText =
-    result &&
-    result.name
+    result && result.name
       ? result.name
-      : '-';
+      : "-";
 
 
   document.getElementById(
-    'resultDepartment'
+    "resultDepartment"
   ).innerText =
-    result &&
-    result.department
+    result && result.department
       ? result.department
-      : '-';
+      : "-";
 
 
   document.getElementById(
-    'resultVoucher'
+    "resultVoucher"
   ).innerText =
-    result &&
-    result.voucher
+    result && result.voucher
       ? result.voucher
-      : '-';
+      : "-";
 
 
   document.getElementById(
-    'resultTime'
+    "resultTime"
   ).innerText =
     result &&
     (
@@ -1564,67 +1284,72 @@ function showResult(
           result.usedAt ||
           result.createdAt
         )
-      : '-';
+      : "-";
 
 
   box.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
+    behavior: "smooth",
+    block: "start"
   });
 
 }
 
 
 /* =====================================================
-   SHOW ERROR
+   ERROR RESULT
 ===================================================== */
 
-function showError(
-  message
-) {
+function showError(message) {
 
   const box =
     document.getElementById(
-      'result'
+      "result"
     );
 
 
-  box.style.display =
-    'block';
-
+  box.style.display = "block";
 
   box.className =
-    'result invalid';
+    "result invalid";
 
 
   document.getElementById(
-    'resultIcon'
-  ).innerText =
-    '❌';
+    "resultIcon"
+  ).innerText = "❌";
 
 
   document.getElementById(
-    'resultTitle'
-  ).innerText =
-    'ERROR';
+    "resultTitle"
+  ).innerText = "ERROR";
 
 
   document.getElementById(
-    'resultMessage'
-  ).innerHTML =
-    message;
+    "resultMessage"
+  ).innerHTML = message;
 
 
   document.getElementById(
-    'participant'
-  ).style.display =
-    'none';
+    "participant"
+  ).style.display = "none";
 
 
   box.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
+    behavior: "smooth",
+    block: "start"
   });
+
+}
+
+
+/* =====================================================
+   HIDE RESULT
+===================================================== */
+
+function hideResult() {
+
+  document.getElementById(
+    "result"
+  ).style.display = "none";
 
 }
 
@@ -1636,56 +1361,24 @@ function showError(
 function restartScanner() {
 
   document.getElementById(
-    'result'
-  ).style.display =
-    'none';
+    "result"
+  ).style.display = "none";
 
 
   document.getElementById(
-    'manualVoucher'
-  ).value =
-    '';
-
-
-  document.getElementById(
-    'participant'
-  ).style.display =
-    'block';
-
-
-  document.getElementById(
-    'resultName'
-  ).innerText =
-    '-';
-
-
-  document.getElementById(
-    'resultDepartment'
-  ).innerText =
-    '-';
-
-
-  document.getElementById(
-    'resultVoucher'
-  ).innerText =
-    '-';
-
-
-  document.getElementById(
-    'resultTime'
-  ).innerText =
-    '-';
+    "manualVoucher"
+  ).value = "";
 
 
   processing = false;
 
 
-  hideCameraError();
-
-
   setStatus(
-    'Tekan tombol untuk mengaktifkan kamera.'
+    "Tekan tombol untuk mengaktifkan kamera."
   );
+
+
+  hideCameraError();
 
 }
 
@@ -1694,32 +1387,12 @@ function restartScanner() {
    LOADING
 ===================================================== */
 
-function showLoading(
-  visible
-) {
+function showLoading(show) {
 
   document.getElementById(
-    'loading'
+    "loading"
   ).style.display =
-    visible
-      ? 'block'
-      : 'none';
-
-}
-
-
-/* =====================================================
-   STATUS
-===================================================== */
-
-function setStatus(
-  message
-) {
-
-  document.getElementById(
-    'cameraStatus'
-  ).innerHTML =
-    message;
+    show ? "block" : "none";
 
 }
 
@@ -1728,134 +1401,116 @@ function setStatus(
    CAMERA ERROR
 ===================================================== */
 
-function showCameraError(
-  message
-) {
-
-  const box =
-    document.getElementById(
-      'cameraError'
-    );
-
-
-  box.innerHTML =
-    message;
-
-
-  box.style.display =
-    'block';
-
-}
-
-
-/* =====================================================
-   HIDE CAMERA ERROR
-===================================================== */
-
-function hideCameraError() {
-
-  document.getElementById(
-    'cameraError'
-  ).style.display =
-    'none';
-
-}
-
-
-/* =====================================================
-   CAMERA ERROR MESSAGE
-===================================================== */
-
-function getCameraErrorMessage(
-  error
-) {
+function getCameraErrorMessage(error) {
 
   const name =
-    error &&
-    error.name
+    error && error.name
       ? error.name
-      : '';
+      : "";
 
 
   const message =
-    error &&
-    error.message
+    error && error.message
       ? error.message
       : String(error);
 
 
   if (
-    name === 'NotAllowedError' ||
-    name === 'PermissionDeniedError'
+    name === "NotAllowedError"
   ) {
 
     return (
-      '<b>Akses kamera ditolak.</b><br><br>' +
-      'Pastikan izin kamera untuk situs ini adalah Allow.<br><br>' +
-      'Jika sebelumnya pernah memilih Block, ' +
-      'buka pengaturan izin kamera situs lalu izinkan kembali.'
+      "<b>Akses kamera ditolak.</b><br><br>" +
+      "Pastikan izin kamera untuk situs GitHub diberikan."
     );
 
   }
 
 
   if (
-    name === 'NotFoundError'
+    name === "NotFoundError"
   ) {
 
     return (
-      '<b>Kamera tidak ditemukan.</b><br><br>' +
-      'Pastikan perangkat memiliki kamera.'
+      "<b>Kamera tidak ditemukan.</b><br><br>" +
+      "Pastikan perangkat memiliki kamera."
     );
 
   }
 
 
   if (
-    name === 'NotReadableError'
+    name === "NotReadableError"
   ) {
 
     return (
-      '<b>Kamera sedang digunakan aplikasi lain.</b><br><br>' +
-      'Tutup Camera, WhatsApp, Instagram, atau aplikasi lain ' +
-      'yang sedang menggunakan kamera.'
+      "<b>Kamera sedang digunakan aplikasi lain.</b><br><br>" +
+      "Tutup aplikasi lain yang menggunakan kamera."
     );
 
   }
 
 
   if (
-    name === 'OverconstrainedError'
+    name === "SecurityError"
   ) {
 
     return (
-      '<b>Konfigurasi kamera tidak cocok.</b><br><br>' +
-      'Coba tutup halaman lalu buka kembali.'
-    );
-
-  }
-
-
-  if (
-    name === 'SecurityError'
-  ) {
-
-    return (
-      '<b>Akses kamera diblokir oleh keamanan browser.</b><br><br>' +
-      'Pastikan halaman scanner dibuka melalui HTTPS.'
+      "<b>Akses kamera diblokir browser.</b><br><br>" +
+      "Pastikan halaman dibuka melalui HTTPS."
     );
 
   }
 
 
   return (
-    '<b>Kamera tidak dapat digunakan.</b><br><br>' +
-    'Nama error: ' +
+    "<b>Kamera tidak dapat digunakan.</b><br><br>" +
+    "Error: " +
     escapeHtml(name) +
-    '<br><br>' +
-    'Detail: ' +
+    "<br><br>" +
     escapeHtml(message)
   );
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function setStatus(message) {
+
+  document.getElementById(
+    "cameraStatus"
+  ).innerHTML = message;
+
+}
+
+
+/* =====================================================
+   CAMERA ERROR BOX
+===================================================== */
+
+function showCameraError(message) {
+
+  const box =
+    document.getElementById(
+      "cameraError"
+    );
+
+
+  box.innerHTML = message;
+
+  box.style.display = "block";
+
+}
+
+
+function hideCameraError() {
+
+  document.getElementById(
+    "cameraError"
+  ).style.display = "none";
 
 }
 
@@ -1864,35 +1519,33 @@ function getCameraErrorMessage(
    ESCAPE HTML
 ===================================================== */
 
-function escapeHtml(
-  text
-) {
+function escapeHtml(text) {
 
   return String(text)
 
     .replace(
       /&/g,
-      '&amp;'
+      "&amp;"
     )
 
     .replace(
       /</g,
-      '&lt;'
+      "&lt;"
     )
 
     .replace(
       />/g,
-      '&gt;'
+      "&gt;"
     )
 
     .replace(
       /"/g,
-      '&quot;'
+      "&quot;"
     )
 
     .replace(
       /'/g,
-      '&#039;'
+      "&#039;"
     );
 
 }
