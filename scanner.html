@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-  >
+  <title>Scanner Voucher - Intinya Group Year End Party 2026</title>
 
-  <title>Scanner Voucher - Intinya Group</title>
-
-  <!-- QR DECODER -->
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 
   <style>
@@ -21,9 +16,10 @@
     body {
       margin: 0;
       padding: 0;
-      background: #f2f2f2;
+      background: linear-gradient(135deg, #eef4fb, #dce8f8);
       font-family: Arial, Helvetica, sans-serif;
       color: #222;
+      min-height: 100vh;
     }
 
     .container {
@@ -37,7 +33,7 @@
       background: #fff;
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.10);
+      box-shadow: 0 6px 24px rgba(13, 71, 161, 0.12);
     }
 
     .header {
@@ -45,25 +41,30 @@
       margin-bottom: 15px;
     }
 
-    .flag {
-      font-size: 38px;
+    .brand-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
     h1 {
       font-size: 21px;
       margin: 6px 0;
+      color: #0d47a1;
     }
 
     .subtitle {
-      color: #777;
+      color: #5c6f8b;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .camera-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #111;
+      background: #0f172a;
       border-radius: 15px;
       overflow: hidden;
       margin-top: 15px;
@@ -97,7 +98,7 @@
       right: 10%;
       top: 50%;
       height: 2px;
-      background: rgba(255,0,0,.8);
+      background: rgba(25, 118, 210, 0.9);
       pointer-events: none;
     }
 
@@ -111,13 +112,12 @@
       text-align: center;
       padding: 30px;
       font-size: 14px;
-      line-height: 1.5;
     }
 
     .status {
       text-align: center;
       padding: 12px 5px;
-      color: #666;
+      color: #475569;
       font-size: 14px;
       line-height: 1.5;
     }
@@ -146,18 +146,24 @@
 
     button:disabled {
       opacity: .5;
-      cursor: not-allowed;
     }
 
     .camera-button {
-      background: #222;
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
       color: white;
     }
 
     .stop-button {
       display: none;
-      background: #ddd;
-      color: #222;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-top: 8px;
+    }
+
+    .switch-button {
+      display: none;
+      background: #334155;
+      color: white;
       margin-top: 8px;
     }
 
@@ -166,7 +172,7 @@
       align-items: center;
       gap: 10px;
       margin: 20px 0;
-      color: #999;
+      color: #64748b;
       font-size: 13px;
     }
 
@@ -175,27 +181,33 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: #ddd;
+      background: #cbd5e1;
     }
 
     label {
       display: block;
       font-weight: bold;
       margin-bottom: 7px;
+      color: #1e293b;
     }
 
     input {
       width: 100%;
       padding: 14px;
-      border: 1px solid #ccc;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 17px;
       text-transform: uppercase;
     }
 
+    input:focus {
+      outline: none;
+      border-color: #1565c0;
+    }
+
     .manual-button {
       margin-top: 10px;
-      background: #222;
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
       color: white;
     }
 
@@ -203,7 +215,8 @@
       display: none;
       text-align: center;
       padding: 15px;
-      color: #777;
+      color: #1565c0;
+      font-weight: 600;
     }
 
     .result {
@@ -252,7 +265,7 @@
     }
 
     .label-small {
-      color: #777;
+      color: #64748b;
       font-size: 11px;
       text-transform: uppercase;
     }
@@ -267,14 +280,14 @@
     .restart {
       margin-top: 15px;
       background: white;
-      color: #222;
-      border: 1px solid #ccc;
+      color: #0d47a1;
+      border: 1px solid #90caf9;
     }
 
     .footer {
       text-align: center;
       margin-top: 18px;
-      color: #999;
+      color: #64748b;
       font-size: 11px;
     }
   </style>
@@ -283,1274 +296,63 @@
 <body>
 
 <div class="container">
-
   <div class="card">
 
     <div class="header">
+      <div class="brand-logo-wrap">
+        <!-- LOGO INTI NYA GROUP -->
+        <svg width="145" height="104" viewBox="0 0 260 192" xmlns="http://www.w3.org/2000/svg" aria-label="Inti Nya Group">
+          <defs>
+            <linearGradient id="igHexStrokeScan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1967a3"/>
+              <stop offset="50%" stop-color="#114b7a"/>
+              <stop offset="100%" stop-color="#092d4d"/>
+            </linearGradient>
+            <linearGradient id="igStemLeftScan" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0c3659"/>
+              <stop offset="100%" stop-color="#145182"/>
+            </linearGradient>
+            <linearGradient id="igStemRightScan" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#13568a"/>
+              <stop offset="100%" stop-color="#2279ba"/>
+            </linearGradient>
+            <linearGradient id="igOrangeLeftScan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f36f21"/>
+              <stop offset="100%" stop-color="#f78e1e"/>
+            </linearGradient>
+            <linearGradient id="igOrangeRightScan" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f99d1c"/>
+              <stop offset="100%" stop-color="#fdb813"/>
+            </linearGradient>
+          </defs>
 
-      <div class="flag">🇮🇩</div>
+          <path
+            d="M 114 142.5 L 68 116 L 68 44 L 130 8 L 192 44 L 192 116 L 130 152"
+            fill="none"
+            stroke="url(#igHexStrokeScan)"
+            stroke-width="11"
+            stroke-linejoin="miter"
+            stroke-linecap="butt"
+          />
+
+          <polygon points="118,22 130,29 130,51 118,44" fill="url(#igOrangeLeftScan)"/>
+          <polygon points="130,29 142,36 142,58 130,51" fill="url(#igOrangeRightScan)"/>
+
+          <polygon points="118,72 130,65 130,153 118,146" fill="url(#igStemLeftScan)"/>
+          <polygon points="130,65 142,58 142,146 130,153" fill="url(#igStemRightScan)"/>
+
+          <text
+            x="130"
+            y="182"
+            text-anchor="middle"
+            font-family="'Segoe UI', Arial, Helvetica, sans-serif"
+            font-size="25"
+            font-weight="800"
+            fill="#0d3b66"
+            letter-spacing="1.2"
+          >INTI NYA GROUP</text>
+        </svg>
+      </div>
 
       <h1>Scanner Voucher</h1>
-
-      <div class="subtitle">
-        Intinya Group Raih Kemerdekaan
-      </div>
-
-    </div>
-
-
-    <!-- CAMERA -->
-
-    <div class="camera-wrapper">
-
-      <video
-        id="video"
-        autoplay
-        muted
-        playsinline
-        webkit-playsinline
-      ></video>
-
-      <canvas id="canvas"></canvas>
-
-      <div
-        id="cameraOff"
-        class="camera-off"
-      >
-        Kamera belum diaktifkan
-      </div>
-
-      <div
-        id="scanFrame"
-        class="scan-frame"
-        style="display:none;"
-      ></div>
-
-      <div
-        id="scanLine"
-        class="scan-line"
-        style="display:none;"
-      ></div>
-
-    </div>
-
-
-    <div
-      id="cameraStatus"
-      class="status"
-    >
-      Tekan tombol untuk mengaktifkan kamera.
-    </div>
-
-
-    <button
-      id="startButton"
-      class="camera-button"
-      onclick="startCamera()"
-    >
-      📷 AKTIFKAN KAMERA
-    </button>
-
-
-    <button
-      id="stopButton"
-      class="stop-button"
-      onclick="stopCamera()"
-    >
-      ⏹ MATIKAN KAMERA
-    </button>
-
-
-    <div
-      id="cameraError"
-      class="error"
-    ></div>
-
-
-    <!-- MANUAL -->
-
-    <div class="divider">
-      atau masukkan kode manual
-    </div>
-
-
-    <label for="manualVoucher">
-      Kode Voucher
-    </label>
-
-
-    <input
-      id="manualVoucher"
-      type="text"
-      placeholder="Contoh: FOOD-BJ6K7J"
-      autocomplete="off"
-      autocapitalize="characters"
-    >
-
-
-    <button
-      class="manual-button"
-      onclick="validateManual()"
-    >
-      VALIDASI VOUCHER
-    </button>
-
-
-    <div
-      id="loading"
-      class="loading"
-    >
-      ⏳ Memeriksa voucher...
-    </div>
-
-
-    <!-- RESULT -->
-
-    <div
-      id="result"
-      class="result"
-    >
-
-      <div
-        id="resultIcon"
-        class="result-icon"
-      ></div>
-
-
-      <div
-        id="resultTitle"
-        class="result-title"
-      ></div>
-
-
-      <div id="resultMessage"></div>
-
-
-      <div
-        id="participant"
-        class="participant"
-      >
-
-        <div class="row">
-
-          <div class="label-small">
-            Nama
-          </div>
-
-          <div
-            id="resultName"
-            class="value"
-          ></div>
-
-        </div>
-
-
-        <div class="row">
-
-          <div class="label-small">
-            Departemen
-          </div>
-
-          <div
-            id="resultDepartment"
-            class="value"
-          ></div>
-
-        </div>
-
-
-        <div class="row">
-
-          <div class="label-small">
-            Kode Voucher
-          </div>
-
-          <div
-            id="resultVoucher"
-            class="value"
-          ></div>
-
-        </div>
-
-
-        <div class="row">
-
-          <div class="label-small">
-            Waktu
-          </div>
-
-          <div
-            id="resultTime"
-            class="value"
-          ></div>
-
-        </div>
-
-      </div>
-
-
-      <button
-        class="restart"
-        onclick="restartScanner()"
-      >
-        📷 SCAN VOUCHER BERIKUTNYA
-      </button>
-
-    </div>
-
-  </div>
-
-
-  <div class="footer">
-    Sistem Voucher Makanan — Intinya Group
-  </div>
-
-</div>
-
-
-<script>
-
-/* =====================================================
-   KONFIGURASI API
-===================================================== */
-
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbzndOqz5OJ82Tu5_qo5dOksXqZ0XE_YC0K4pcONNsD27EBvKh6H9PhnJZz6U9BOKg6u/exec";
-
-
-/* =====================================================
-   VARIABLES
-===================================================== */
-
-let video = null;
-let canvas = null;
-let ctx = null;
-let stream = null;
-let scanning = false;
-let processing = false;
-let animationFrame = null;
-
-
-/* =====================================================
-   INITIALIZE
-===================================================== */
-
-window.addEventListener("load", function() {
-
-  video =
-    document.getElementById("video");
-
-  canvas =
-    document.getElementById("canvas");
-
-  ctx =
-    canvas.getContext("2d", {
-      willReadFrequently: true
-    });
-
-});
-
-
-/* =====================================================
-   START CAMERA
-===================================================== */
-
-async function startCamera() {
-
-  if (scanning) {
-    return;
-  }
-
-  const button =
-    document.getElementById("startButton");
-
-  button.disabled = true;
-
-  hideCameraError();
-
-  setStatus("Meminta akses kamera...");
-
-
-  if (
-    !navigator.mediaDevices ||
-    !navigator.mediaDevices.getUserMedia
-  ) {
-
-    showCameraError(
-      "<b>Browser tidak mendukung kamera.</b><br><br>" +
-      "Gunakan Chrome, Safari, atau browser modern."
-    );
-
-    button.disabled = false;
-
-    return;
-  }
-
-
-  try {
-
-    stream =
-      await navigator.mediaDevices.getUserMedia({
-
-        video: {
-
-          facingMode: {
-            ideal: "environment"
-          },
-
-          width: {
-            ideal: 1280
-          },
-
-          height: {
-            ideal: 720
-          }
-
-        },
-
-        audio: false
-
-      });
-
-
-    video.srcObject = stream;
-
-    video.setAttribute(
-      "playsinline",
-      ""
-    );
-
-    video.setAttribute(
-      "webkit-playsinline",
-      ""
-    );
-
-    video.muted = true;
-
-    video.autoplay = true;
-
-
-    await video.play();
-
-
-    scanning = true;
-
-
-    document.getElementById(
-      "cameraOff"
-    ).style.display = "none";
-
-
-    document.getElementById(
-      "scanFrame"
-    ).style.display = "block";
-
-
-    document.getElementById(
-      "scanLine"
-    ).style.display = "block";
-
-
-    button.style.display = "none";
-
-
-    document.getElementById(
-      "stopButton"
-    ).style.display = "block";
-
-
-    setStatus(
-      "📷 Kamera aktif. Arahkan QR voucher ke kotak."
-    );
-
-
-    scanQRCode();
-
-
-  } catch (error) {
-
-    console.error(
-      "Camera error:",
-      error
-    );
-
-    button.disabled = false;
-
-    scanning = false;
-
-    showCameraError(
-      getCameraErrorMessage(error)
-    );
-
-    setStatus(
-      "❌ Kamera tidak dapat digunakan."
-    );
-
-  }
-
-}
-
-
-/* =====================================================
-   QR SCANNER
-===================================================== */
-
-function scanQRCode() {
-
-  if (!scanning) {
-    return;
-  }
-
-  if (processing) {
-    return;
-  }
-
-
-  if (
-    video.readyState >= 2 &&
-    video.videoWidth > 0 &&
-    video.videoHeight > 0
-  ) {
-
-    canvas.width =
-      video.videoWidth;
-
-    canvas.height =
-      video.videoHeight;
-
-
-    ctx.drawImage(
-      video,
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
-
-
-    const imageData =
-      ctx.getImageData(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
-
-
-    const code =
-      jsQR(
-        imageData.data,
-        imageData.width,
-        imageData.height,
-        {
-          inversionAttempts: "attemptBoth"
-        }
-      );
-
-
-    if (
-      code &&
-      code.data
-    ) {
-
-      processing = true;
-
-      stopCamera();
-
-      processQRCode(
-        code.data
-      );
-
-      return;
-    }
-
-  }
-
-
-  animationFrame =
-    requestAnimationFrame(
-      scanQRCode
-    );
-
-}
-
-
-/* =====================================================
-   PROCESS QR
-===================================================== */
-
-function processQRCode(qrText) {
-
-  let voucherCode =
-    String(qrText)
-      .trim()
-      .toUpperCase();
-
-
-  /*
-   * Mendukung:
-   *
-   * FOOD-BJ6K7J
-   *
-   * REG-00001|FOOD-BJ6K7J
-   */
-
-  if (
-    voucherCode.includes("|")
-  ) {
-
-    const parts =
-      voucherCode.split("|");
-
-    voucherCode =
-      parts[
-        parts.length - 1
-      ];
-
-  }
-
-
-  /*
-   * Jika QR berisi URL,
-   * cari FOOD-XXXXXX.
-   */
-
-  const match =
-    voucherCode.match(
-      /FOOD-[A-Z0-9]{4,20}/
-    );
-
-
-  if (match) {
-
-    voucherCode =
-      match[0];
-
-  }
-
-
-  if (!voucherCode) {
-
-    processing = false;
-
-    showError(
-      "QR terbaca tetapi kode voucher kosong."
-    );
-
-    return;
-  }
-
-
-  validateVoucher(
-    voucherCode
-  );
-
-}
-
-
-/* =====================================================
-   STOP CAMERA
-===================================================== */
-
-function stopCamera() {
-
-  scanning = false;
-
-
-  if (animationFrame) {
-
-    cancelAnimationFrame(
-      animationFrame
-    );
-
-    animationFrame = null;
-
-  }
-
-
-  if (stream) {
-
-    stream
-      .getTracks()
-      .forEach(function(track) {
-
-        track.stop();
-
-      });
-
-    stream = null;
-
-  }
-
-
-  if (video) {
-
-    video.srcObject = null;
-
-  }
-
-
-  document.getElementById(
-    "stopButton"
-  ).style.display = "none";
-
-
-  document.getElementById(
-    "startButton"
-  ).style.display = "block";
-
-
-  document.getElementById(
-    "startButton"
-  ).disabled = false;
-
-
-  document.getElementById(
-    "scanFrame"
-  ).style.display = "none";
-
-
-  document.getElementById(
-    "scanLine"
-  ).style.display = "none";
-
-
-  document.getElementById(
-    "cameraOff"
-  ).style.display = "flex";
-
-}
-
-
-/* =====================================================
-   MANUAL VALIDATION
-===================================================== */
-
-function validateManual() {
-
-  const input =
-    document.getElementById(
-      "manualVoucher"
-    );
-
-
-  const code =
-    input.value
-      .trim()
-      .toUpperCase();
-
-
-  if (!code) {
-
-    alert(
-      "Masukkan kode voucher terlebih dahulu."
-    );
-
-    return;
-
-  }
-
-
-  if (processing) {
-    return;
-  }
-
-
-  processing = true;
-
-  stopCamera();
-
-  validateVoucher(code);
-
-}
-
-
-/* =====================================================
-   VALIDATE VOUCHER VIA JSONP
-===================================================== */
-
-function validateVoucher(voucherCode) {
-
-  showLoading(true);
-
-  hideResult();
-
-
-  /*
-   * Bersihkan kode.
-   */
-
-  voucherCode =
-    String(voucherCode)
-      .trim()
-      .toUpperCase();
-
-
-  /*
-   * JSONP callback unik.
-   */
-
-  const callbackName =
-    "voucherCallback_" +
-    Date.now() +
-    "_" +
-    Math.floor(
-      Math.random() * 100000
-    );
-
-
-  let finished = false;
-
-
-  const script =
-    document.createElement("script");
-
-
-  /*
-   * URL API.
-   */
-
-  const url =
-    API_URL +
-    "?api=validate" +
-    "&voucher=" +
-    encodeURIComponent(
-      voucherCode
-    ) +
-    "&callback=" +
-    encodeURIComponent(
-      callbackName
-    );
-
-
-  /*
-   * Callback global.
-   */
-
-  window[callbackName] =
-    function(result) {
-
-      if (finished) {
-        return;
-      }
-
-      finished = true;
-
-
-      cleanup();
-
-
-      processing = false;
-
-      showLoading(false);
-
-      showResult(result);
-
-    };
-
-
-  /*
-   * Error loading script.
-   */
-
-  script.onerror =
-    function() {
-
-      if (finished) {
-        return;
-      }
-
-      finished = true;
-
-
-      cleanup();
-
-
-      processing = false;
-
-      showLoading(false);
-
-
-      showError(
-        "Tidak dapat menghubungi server validasi.<br><br>" +
-        "Periksa koneksi internet dan pastikan API Apps Script aktif."
-      );
-
-    };
-
-
-  /*
-   * Timeout.
-   */
-
-  const timeout =
-    setTimeout(
-      function() {
-
-        if (finished) {
-          return;
-        }
-
-        finished = true;
-
-
-        cleanup();
-
-
-        processing = false;
-
-        showLoading(false);
-
-
-        showError(
-          "Server validasi tidak memberikan respons.<br><br>" +
-          "Silakan coba lagi."
-        );
-
-      },
-      15000
-    );
-
-
-  function cleanup() {
-
-    clearTimeout(timeout);
-
-    if (script.parentNode) {
-      script.parentNode.removeChild(
-        script
-      );
-    }
-
-    try {
-
-      delete window[callbackName];
-
-    } catch (e) {
-
-      window[callbackName] =
-        undefined;
-
-    }
-
-  }
-
-
-  script.src = url;
-
-  script.async = true;
-
-  document
-    .head
-    .appendChild(script);
-
-}
-
-
-/* =====================================================
-   SHOW RESULT
-===================================================== */
-
-function showResult(result) {
-
-  const box =
-    document.getElementById(
-      "result"
-    );
-
-
-  box.style.display = "block";
-
-  box.className = "result";
-
-
-  document.getElementById(
-    "participant"
-  ).style.display = "block";
-
-
-  if (
-    result &&
-    result.status === "VALID"
-  ) {
-
-    box.classList.add("valid");
-
-
-    document.getElementById(
-      "resultIcon"
-    ).innerText = "✅";
-
-
-    document.getElementById(
-      "resultTitle"
-    ).innerText =
-      "VOUCHER VALID";
-
-
-    document.getElementById(
-      "resultMessage"
-    ).innerText =
-      "Voucher berhasil digunakan.";
-
-  }
-
-  else if (
-    result &&
-    result.status === "USED"
-  ) {
-
-    box.classList.add("used");
-
-
-    document.getElementById(
-      "resultIcon"
-    ).innerText = "⚠️";
-
-
-    document.getElementById(
-      "resultTitle"
-    ).innerText =
-      "SUDAH DIGUNAKAN";
-
-
-    document.getElementById(
-      "resultMessage"
-    ).innerText =
-      "Voucher ini sudah pernah digunakan.";
-
-  }
-
-  else {
-
-    box.classList.add("invalid");
-
-
-    document.getElementById(
-      "resultIcon"
-    ).innerText = "❌";
-
-
-    document.getElementById(
-      "resultTitle"
-    ).innerText =
-      "VOUCHER TIDAK VALID";
-
-
-    document.getElementById(
-      "resultMessage"
-    ).innerText =
-      result &&
-      result.message
-        ? result.message
-        : "Kode voucher tidak ditemukan.";
-
-  }
-
-
-  document.getElementById(
-    "resultName"
-  ).innerText =
-    result && result.name
-      ? result.name
-      : "-";
-
-
-  document.getElementById(
-    "resultDepartment"
-  ).innerText =
-    result && result.department
-      ? result.department
-      : "-";
-
-
-  document.getElementById(
-    "resultVoucher"
-  ).innerText =
-    result && result.voucher
-      ? result.voucher
-      : "-";
-
-
-  document.getElementById(
-    "resultTime"
-  ).innerText =
-    result &&
-    (
-      result.usedAt ||
-      result.createdAt
-    )
-      ? (
-          result.usedAt ||
-          result.createdAt
-        )
-      : "-";
-
-
-  box.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-}
-
-
-/* =====================================================
-   ERROR RESULT
-===================================================== */
-
-function showError(message) {
-
-  const box =
-    document.getElementById(
-      "result"
-    );
-
-
-  box.style.display = "block";
-
-  box.className =
-    "result invalid";
-
-
-  document.getElementById(
-    "resultIcon"
-  ).innerText = "❌";
-
-
-  document.getElementById(
-    "resultTitle"
-  ).innerText = "ERROR";
-
-
-  document.getElementById(
-    "resultMessage"
-  ).innerHTML = message;
-
-
-  document.getElementById(
-    "participant"
-  ).style.display = "none";
-
-
-  box.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-}
-
-
-/* =====================================================
-   HIDE RESULT
-===================================================== */
-
-function hideResult() {
-
-  document.getElementById(
-    "result"
-  ).style.display = "none";
-
-}
-
-
-/* =====================================================
-   RESTART
-===================================================== */
-
-function restartScanner() {
-
-  document.getElementById(
-    "result"
-  ).style.display = "none";
-
-
-  document.getElementById(
-    "manualVoucher"
-  ).value = "";
-
-
-  processing = false;
-
-
-  setStatus(
-    "Tekan tombol untuk mengaktifkan kamera."
-  );
-
-
-  hideCameraError();
-
-}
-
-
-/* =====================================================
-   LOADING
-===================================================== */
-
-function showLoading(show) {
-
-  document.getElementById(
-    "loading"
-  ).style.display =
-    show ? "block" : "none";
-
-}
-
-
-/* =====================================================
-   CAMERA ERROR
-===================================================== */
-
-function getCameraErrorMessage(error) {
-
-  const name =
-    error && error.name
-      ? error.name
-      : "";
-
-
-  const message =
-    error && error.message
-      ? error.message
-      : String(error);
-
-
-  if (
-    name === "NotAllowedError"
-  ) {
-
-    return (
-      "<b>Akses kamera ditolak.</b><br><br>" +
-      "Pastikan izin kamera untuk situs GitHub diberikan."
-    );
-
-  }
-
-
-  if (
-    name === "NotFoundError"
-  ) {
-
-    return (
-      "<b>Kamera tidak ditemukan.</b><br><br>" +
-      "Pastikan perangkat memiliki kamera."
-    );
-
-  }
-
-
-  if (
-    name === "NotReadableError"
-  ) {
-
-    return (
-      "<b>Kamera sedang digunakan aplikasi lain.</b><br><br>" +
-      "Tutup aplikasi lain yang menggunakan kamera."
-    );
-
-  }
-
-
-  if (
-    name === "SecurityError"
-  ) {
-
-    return (
-      "<b>Akses kamera diblokir browser.</b><br><br>" +
-      "Pastikan halaman dibuka melalui HTTPS."
-    );
-
-  }
-
-
-  return (
-    "<b>Kamera tidak dapat digunakan.</b><br><br>" +
-    "Error: " +
-    escapeHtml(name) +
-    "<br><br>" +
-    escapeHtml(message)
-  );
-
-}
-
-
-/* =====================================================
-   STATUS
-===================================================== */
-
-function setStatus(message) {
-
-  document.getElementById(
-    "cameraStatus"
-  ).innerHTML = message;
-
-}
-
-
-/* =====================================================
-   CAMERA ERROR BOX
-===================================================== */
-
-function showCameraError(message) {
-
-  const box =
-    document.getElementById(
-      "cameraError"
-    );
-
-
-  box.innerHTML = message;
-
-  box.style.display = "block";
-
-}
-
-
-function hideCameraError() {
-
-  document.getElementById(
-    "cameraError"
-  ).style.display = "none";
-
-}
-
-
-/* =====================================================
-   ESCAPE HTML
-===================================================== */
-
-function escapeHtml(text) {
-
-  return String(text)
-
-    .replace(
-      /&/g,
-      "&amp;"
-    )
-
-    .replace(
-      /</g,
-      "&lt;"
-    )
-
-    .replace(
-      />/g,
-      "&gt;"
-    )
-
-    .replace(
-      /"/g,
-      "&quot;"
-    )
-
-    .replace(
-      /'/g,
-      "&#039;"
-    );
-
-}
-
-</script>
-
-</body>
-</html>
+      <div class="subtitle">Intinya Group Year End Party 2026
